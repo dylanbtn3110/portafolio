@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guion HU08 – Dylan</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 18px; line-height: 1.55; color: #1e293b; background: #f8fafc; font-size: 17px; }
+  h1 { font-size: 1.4em; color: #0d3d4c; margin: 0 0 4px; }
+  .sub { color: #64748b; margin: 0 0 16px; font-size: .92em; }
+  h2 { font-size: 1.15em; color: #0d3d4c; margin: 26px 0 8px; border-bottom: 2px solid #d6a344; padding-bottom: 4px; }
+  h3 { font-size: 1.02em; color: #0d3d4c; margin: 18px 0 6px; }
+  .card { background: #fff; border-radius: 10px; padding: 12px 14px; margin: 10px 0; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .quote { background: #e0f2f1; border-left: 4px solid #0d3d4c; padding: 10px 12px; border-radius: 6px; margin: 10px 0; font-style: italic; }
+  .aviso { background: #fef3c7; border-left: 4px solid #d97706; padding: 10px 12px; border-radius: 6px; margin: 10px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: .9em; background: #fff; }
+  th, td { border: 1px solid #e2e8f0; padding: 7px 8px; text-align: left; vertical-align: top; }
+  th { background: #0d3d4c; color: #fff; }
+  ol, ul { padding-left: 22px; margin: 6px 0; }
+  li { margin: 5px 0; }
+  .tc { display: inline-block; background: #0d3d4c; color: #fff; border-radius: 5px; padding: 1px 7px; font-size: .85em; font-weight: 700; }
+  code { background: #e2e8f0; padding: 1px 5px; border-radius: 4px; font-size: .9em; }
+</style>
+</head>
+<body>
+
+<h1>HU08 · Registrar contrato y generar cuotas</h1>
+<p class="sub">Dylan Aguirre · Integrante 3 · Sin PPT y sin código · 3–4 minutos</p>
+
+<h2>Antes de empezar</h2>
+<div class="card">
+  <ul>
+    <li>Abrir <code>nido-final-backend.onrender.com/health</code> y esperar <code>{"status":"UP"}</code> (Render se duerme a los 15 min).</li>
+    <li>Iniciar sesión en <code>nido-final-frontend.onrender.com</code> con <b>ADMIN o JEFE</b>.</li>
+    <li>Abrir el PDF de historias en la <b>página 10</b>.</li>
+    <li>Tener ubicados el <b>inmueble DISPONIBLE</b> y el <b>inquilino ACTIVO</b> acordados con el grupo (la base es compartida).</li>
+  </ul>
+</div>
+
+<h2>1. La HU desde el documento (1–1,5 min)</h2>
+
+<h3>Ficha</h3>
+<div class="quote">"Mi historia es la HU08: Registrar contrato y generar cuotas. La usan el administrador y el jefe. Tiene prioridad alta, riesgo alto y 13 puntos, porque es la transacción principal del negocio."</div>
+
+<h3>Historia</h3>
+<div class="quote">"Como administrador o jefe, quiero formalizar un alquiler para un inmueble disponible y un inquilino activo, para generar automáticamente sus obligaciones mensuales."</div>
+
+<h3>Descripción (3 pasos)</h3>
+<div class="card">
+  <ol>
+    <li>Se cargan los inmuebles disponibles y los inquilinos; se eligen ambos, la fecha inicial, la final y el monto mensual.</li>
+    <li>El sistema valida: inmueble disponible, propietario y tipo de inmueble activos, inquilino activo, monto válido y duración de <b>1 a 120 meses completos</b>.</li>
+    <li>En una sola transacción guarda el contrato <b>VIGENTE</b>, crea una cuota <b>PENDIENTE</b> por mes y cambia el inmueble a <b>ALQUILADO</b>.</li>
+  </ol>
+</div>
+
+<h3>Criterios de aceptación</h3>
+<table>
+  <tr><th>Escenario</th><th>Dado / cuando</th><th>Entonces</th></tr>
+  <tr><td>1. Contrato válido</td><td>Inmueble disponible e inquilino activo; contrato de 3 meses</td><td>VIGENTE, 3 cuotas de S/ 1500, inmueble ALQUILADO</td></tr>
+  <tr><td>2. Inmueble ocupado</td><td>Inmueble con contrato vigente; segundo contrato</td><td>Se rechaza (409), sin cuotas nuevas</td></tr>
+  <tr><td>3. Duración inválida</td><td>Fechas que no son meses completos</td><td>Se rechaza (400)</td></tr>
+</table>
+
+<h3>Trazabilidad</h3>
+<div class="quote">"Depende de la HU05 (inquilinos) y la HU07 (inmuebles), y alimenta las consultas de contratos y cuotas (HU15, HU16), la finalización (HU18), los reportes (HU23, HU24) y el portal del inquilino (HU26, HU28)."</div>
+
+<h2>2. Demostración en Render (1,5–2 min)</h2>
+
+<h3><span class="tc">TC03</span> Duración inválida — hacerlo primero, no guarda nada</h3>
+<div class="card">
+  <ol>
+    <li><b>Registros → Registra Contrato</b>. Elegir inmueble e inquilino, monto <b>1500</b>.</li>
+    <li>Fechas <b>01/01/2027</b> a <b>15/02/2027</b> → el resumen marca 0 meses y al registrar sale <i>"El contrato debe durar entre 1 y 120 meses completos"</i>.</li>
+  </ol>
+  <div class="quote">"No son meses completos, así que se rechaza, como dice el escenario 3."</div>
+</div>
+
+<h3><span class="tc">TC01</span> Contrato válido</h3>
+<div class="card">
+  <ol start="3">
+    <li>Cambiar la fecha final a <b>01/04/2027</b> → el resumen muestra <b>3 meses, 3 cuotas, S/ 4,500.00</b>.</li>
+    <li>Leer el aviso: <i>"Las cuotas se generarán automáticamente y el inmueble cambiará a ALQUILADO."</i></li>
+    <li><b>Registrar contrato</b> → "Contrato registrado".</li>
+    <li><b>Consultas → Consulta Cuota</b>, filtrar por el contrato nuevo → <b>3 cuotas PENDIENTE de S/ 1500</b>.</li>
+    <li><b>Consultas → Consulta Inmueble</b> → el inmueble está <b>ALQUILADO</b>.</li>
+  </ol>
+  <div class="quote">"Se cumple el escenario 1: contrato vigente, tres cuotas de 1500 e inmueble alquilado."</div>
+</div>
+
+<h3><span class="tc">TC02</span> Inmueble ocupado</h3>
+<div class="card">
+  <ol start="8">
+    <li>Volver a <b>Registra Contrato</b>: el inmueble ya <b>no aparece</b> en la lista de disponibles.</li>
+  </ol>
+  <div class="quote">"No se puede alquilar dos veces. Si alguien lo intentara directo por la API, el backend responde 409 y no crea cuotas, como dice el escenario 2."</div>
+  Si el profe quiere verlo: Postman → <i>Error: inmueble ya alquilado (409)</i>.
+</div>
+
+<h2>3. Roles (si el profe los revisa)</h2>
+<table>
+  <tr><th>Rol</th><th>¿Ve Registra Contrato?</th><th>Por URL</th><th>Por API</th></tr>
+  <tr><td>ADMIN / JEFE</td><td>Sí</td><td>Registra</td><td>200</td></tr>
+  <tr><td>ASISTENTE</td><td>No (solo consulta)</td><td>Acceso denegado</td><td>403</td></tr>
+  <tr><td>PROPIETARIO / INQUILINO</td><td>No (solo su portal)</td><td>Acceso denegado</td><td>403</td></tr>
+</table>
+<div class="quote">"El asistente consulta pero no registra, como indica el rol de la HU08. Antes solo lo ocultaba el menú; agregué el bloqueo en el servidor (observación de la página 35 del documento)."</div>
+
+<h2>4. Cierre (20 s)</h2>
+<div class="quote">"Además corregí una observación del propio documento: el asistente podía registrar contratos por la API. Ahora solo el administrador y el jefe pueden, como indica el rol de la HU08."</div>
+
+<h2>Preguntas probables</h2>
+<table>
+  <tr><th>Pregunta</th><th>Respuesta</th></tr>
+  <tr><td>¿Y si dura 3 meses y 5 días?</td><td>Se rechaza (400): solo meses completos, de 1 a 120.</td></tr>
+  <tr><td>¿Por qué 409 si está ocupado?</td><td>El dato está bien escrito, pero choca con el estado actual del inmueble.</td></tr>
+  <tr><td>¿Las cuotas se crean a mano?</td><td>No. Se generan solas al registrar: sin errores ni duplicados.</td></tr>
+  <tr><td>¿Y si falla a mitad del registro?</td><td>Es una sola transacción: se deshace completa, no quedan cuotas sueltas.</td></tr>
+  <tr><td>¿Quién registra contratos?</td><td>Solo administrador y jefe; el asistente solo consulta.</td></tr>
+  <tr><td>¿Y si dos alquilan el mismo inmueble a la vez?</td><td>El sistema bloquea el inmueble mientras registra: el segundo recibe 409.</td></tr>
+  <tr><td>¿Dónde se guardan los datos?</td><td>En PostgreSQL desplegado en Render, la misma base de todo el sistema.</td></tr>
+  <tr><td>¿Cómo se relacionan contrato y cuotas?</td><td>Uno a muchos: cada cuota pertenece a un contrato.</td></tr>
+  <tr><td>¿Qué IA usaron?</td><td>Claude Code como asistente de programación; MCP del navegador para probar la web y GitHub para los commits.</td></tr>
+</table>
+
+<div class="aviso"><b>Extra si preguntan por la IA:</b> pestaña <b>Riesgo de morosidad (IA)</b>. Naive Bayes que aprende de las cuotas vencidas y estima la probabilidad de que cada contrato vigente no pague a tiempo (HU32, también hecha por mí).</div>
+
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Guion HU32 IA</title>
+<style>body{font-family:system-ui,Roboto,Arial,sans-serif;margin:0;padding:18px;line-height:1.55;font-size:17px;color:#1e293b;background:#f8fafc}h1,h2{color:#0d3d4c}h1{font-size:1.35em}h2{font-size:1.1em;border-bottom:2px solid #d6a344;margin-top:24px}.q{background:#e0f2f1;border-left:4px solid #0d3d4c;padding:10px 12px;border-radius:6px}</style></head><body>
+<h1>HU32 · Riesgo de morosidad (IA)</h1><p>2 minutos · Extra fuera de las 31 HU del documento</p>
+<h2>1. La historia</h2>
+<p class="q">"Como administrador, jefe o asistente, quiero saber qué contratos vigentes tienen mayor riesgo de pago atrasado, para actuar antes del vencimiento."</p>
+<h2>2. Mostrar en la web</h2>
+<ol><li>Menú → <b>Riesgo de morosidad (IA)</b>.</li><li>Señalar las tarjetas: cuotas usadas para aprender y contratos en riesgo alto, medio y bajo.</li><li>Señalar la tabla, ordenada de mayor a menor riesgo.</li><li>Filtrar por nivel <b>Medio</b> o <b>Bajo</b>.</li></ol>
+<h2>3. Cómo funciona</h2>
+<p class="q">"Usa Naive Bayes. Aprende de las cuotas que ya vencieron, según si se pagaron completas a tiempo. Mira tres cosas: el historial del inquilino, cómo pagó su última cuota y el monto mensual. Con eso calcula la probabilidad de que no pague a tiempo la próxima."</p>
+<p>Niveles: <b>Bajo</b> menos de 35 %, <b>Medio</b> de 35 a 65 %, <b>Alto</b> 65 % o más.</p>
+<h2>4. Un ejemplo</h2>
+<p class="q">"Este inquilino tiene atrasos frecuentes y por eso tiene más riesgo. Este otro es puntual y sale bajo."</p>
+<p>Señala las filas que veas en pantalla: los porcentajes cambian cuando cambian los pagos.</p>
+<h2>5. Cierre</h2>
+<p class="q">"No reemplaza la decisión de la persona: ayuda a priorizar a quién enviar un recordatorio. Está programada en Java dentro del backend, sin enviar datos a terceros. Para programarla usé Claude Code como asistente."</p>
+<h2>Preguntas probables</h2>
+<p><b>¿Por qué Naive Bayes?</b> Funciona con pocos datos y se puede explicar.</p>
+<p><b>¿Qué es Laplace?</b> Sumar 1 a cada conteo para que un caso nunca visto no dé 0 % ni 100 %.</p>
+<p><b>¿Qué tan precisa es?</b> No medimos su precisión; son datos de demostración y es una estimación orientativa.</p>
+<p><b>¿Quién la ve?</b> Administrador, jefe y asistente. Propietarios e inquilinos no.</p>
+<p><b>¿Un inquilino sin historial?</b> Queda en un valor intermedio, porque casi no hay evidencia sobre él.</p>
+<p><b>¿Guarda algo en la base?</b> No. Solo lee contratos, cuotas y pagos.</p>
+</body></html>

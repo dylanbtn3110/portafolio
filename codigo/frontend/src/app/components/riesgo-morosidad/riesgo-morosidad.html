@@ -1,0 +1,191 @@
+<app-menu></app-menu>
+
+<div class="consulta-contenedor">
+
+  <div class="cabecera">
+    <div>
+      <h1>Riesgo de morosidad (IA)</h1>
+      <p>Probabilidad de que cada contrato vigente no pague a tiempo su próxima cuota.</p>
+    </div>
+    <mat-icon>psychology</mat-icon>
+  </div>
+
+  <!-- Resumen del modelo -->
+  <div class="resumen">
+
+    <mat-card class="tarjeta indicador">
+      <span class="etiqueta">Cuotas de entrenamiento</span>
+      <span class="valor">{{ modelo?.cuotasEntrenamiento ?? 0 }}</span>
+      <span class="detalle">
+        {{ modelo?.cuotasPuntuales ?? 0 }} puntuales · {{ modelo?.cuotasMorosas ?? 0 }} con atraso
+      </span>
+    </mat-card>
+
+    <mat-card class="tarjeta indicador alto">
+      <span class="etiqueta">Riesgo alto</span>
+      <span class="valor">{{ contar('ALTO') }}</span>
+      <span class="detalle">65 % o más</span>
+    </mat-card>
+
+    <mat-card class="tarjeta indicador medio">
+      <span class="etiqueta">Riesgo medio</span>
+      <span class="valor">{{ contar('MEDIO') }}</span>
+      <span class="detalle">35 % a 65 %</span>
+    </mat-card>
+
+    <mat-card class="tarjeta indicador bajo">
+      <span class="etiqueta">Riesgo bajo</span>
+      <span class="valor">{{ contar('BAJO') }}</span>
+      <span class="detalle">menos de 35 %</span>
+    </mat-card>
+
+  </div>
+
+  <mat-card class="tarjeta">
+
+    <div class="titulo-seccion">
+      <mat-icon>model_training</mat-icon>
+      <h2>Modelo</h2>
+    </div>
+
+    <p class="explicacion">
+      <strong>{{ modelo?.algoritmo ?? 'Naive Bayes' }}</strong> entrenado con las cuotas ya vencidas
+      (¿se pagó completa hasta su vencimiento?). Usa el historial del inquilino, cómo pagó su última
+      cuota y el monto mensual. Evaluado el {{ modelo?.fechaEvaluacion | date:'dd/MM/yyyy' }}.
+    </p>
+
+    <div class="acciones">
+      <button mat-flat-button type="button" class="btn-registrar"
+              [disabled]="cargando()" (click)="evaluar()">
+        <mat-icon>refresh</mat-icon>
+        Volver a evaluar
+      </button>
+    </div>
+
+  </mat-card>
+
+  <mat-card class="tarjeta tarjeta-tabla">
+
+    <div class="titulo-seccion">
+      <mat-icon>list_alt</mat-icon>
+      <h2>Contratos vigentes</h2>
+      <span class="contador">
+        {{ dataSource.filteredData.length }} contratos
+      </span>
+    </div>
+
+    <div class="form-grid">
+
+      <mat-form-field appearance="outline">
+        <mat-label>Nivel de riesgo</mat-label>
+        <mat-select [(ngModel)]="nivel" (selectionChange)="aplicarNivel()">
+          <mat-option value="">Todos</mat-option>
+          <mat-option value="ALTO">Alto</mat-option>
+          <mat-option value="MEDIO">Medio</mat-option>
+          <mat-option value="BAJO">Bajo</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Filtro rápido</mat-label>
+        <input matInput [(ngModel)]="textoFiltro" (input)="aplicarFiltroRapido()">
+        <mat-icon matSuffix>search</mat-icon>
+      </mat-form-field>
+
+    </div>
+
+    @if (cargando()) {
+      <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+    }
+
+    <div class="tabla-responsive">
+
+      <table mat-table [dataSource]="dataSource" matSort>
+
+        @for (columna of displayedColumns; track columna) {
+
+          <ng-container [matColumnDef]="columna">
+
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>
+              {{ titulo(columna) }}
+            </th>
+
+            <td mat-cell *matCellDef="let obj">
+
+              @switch (columna) {
+
+                @case ('montoMensual') {
+                  S/ {{ obj.montoMensual | number:'1.2-2' }}
+                }
+
+                @case ('probabilidad') {
+                  <div class="riesgo">
+                    <div class="barra">
+                      <div class="relleno"
+                           [class.alto]="obj.nivel === 'ALTO'"
+                           [class.medio]="obj.nivel === 'MEDIO'"
+                           [class.bajo]="obj.nivel === 'BAJO'"
+                           [style.width.%]="obj.probabilidad"></div>
+                    </div>
+                    <span>{{ obj.probabilidad | number:'1.1-1' }} %</span>
+                  </div>
+                }
+
+                @case ('nivel') {
+                  <span class="estado"
+                        [class.vencida]="obj.nivel === 'ALTO'"
+                        [class.parcial]="obj.nivel === 'MEDIO'"
+                        [class.positivo]="obj.nivel === 'BAJO'">
+                    {{ texto(obj.nivel) }}
+                  </span>
+                }
+
+                @case ('factores') {
+                  <div class="factores">
+                    <span matTooltip="Historial de pagos del inquilino">
+                      Historial: {{ texto(obj.factores?.historial) }}
+                    </span>
+                    <span matTooltip="Cómo pagó su última cuota vencida">
+                      Última cuota: {{ texto(obj.factores?.ultimaCuota) }}
+                    </span>
+                    <span matTooltip="Rango del monto mensual">
+                      Monto: {{ texto(obj.factores?.monto) }}
+                    </span>
+                  </div>
+                }
+
+                @default {
+                  {{ obj[columna] }}
+                }
+
+              }
+
+            </td>
+
+          </ng-container>
+
+        }
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+        <tr *matNoDataRow>
+          <td class="sin-datos" [attr.colspan]="displayedColumns.length">
+            No hay contratos vigentes para evaluar.
+          </td>
+        </tr>
+
+      </table>
+
+    </div>
+
+    <mat-paginator
+      [pageSize]="10"
+      [pageSizeOptions]="[5,10,20,50]"
+      showFirstLastButtons>
+    </mat-paginator>
+
+  </mat-card>
+
+</div>

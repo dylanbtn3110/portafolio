@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1610 760" width="1610" height="760" font-family="Segoe UI,Arial" font-size="14">
+<rect width="1610" height="760" fill="#f8fafc"/>
+<line x1="290" y1="103" x2="360" y2="106" stroke="#64748b" stroke-width="1.6"/>
+<text x="304" y="104" font-weight="700" fill="#b45309" text-anchor="middle">1</text>
+<text x="346" y="105" font-weight="700" fill="#b45309" text-anchor="middle">N</text>
+<line x1="290" y1="101" x2="680" y2="108" stroke="#64748b" stroke-width="1.6"/>
+<text x="304" y="101" font-weight="700" fill="#b45309" text-anchor="middle">1</text>
+<text x="666" y="108" font-weight="700" fill="#b45309" text-anchor="middle">N</text>
+<line x1="232" y1="158" x2="381" y2="290" stroke="#64748b" stroke-width="1.6"/>
+<text x="242" y="167" font-weight="700" fill="#b45309" text-anchor="middle">1</text>
+<text x="370" y="281" font-weight="700" fill="#b45309" text-anchor="middle">N</text>
+<line x1="1000" y1="110" x2="610" y2="110" stroke="#64748b" stroke-width="1.6"/>
+<text x="986" y="110" font-weight="700" fill="#b45309" text-anchor="middle">1</text>
+<text x="624" y="110" font-weight="700" fill="#b45309" text-anchor="middle">N</text>
+<line x1="1000" y1="110" x2="930" y2="110" stroke="#64748b" stroke-width="1.6"/>
+<text x="986" y="110" font-weight="700" fill="#b45309" text-anchor="middle">1</text>
+<text x="944" y="110" font-weight="700" fill="#b45309" text-anchor="middle">N</text>
+<line x1="485" y1="180" x2="485" y2="290" stroke="#64748b" stroke-width="1.6"/>
+<text x="485" y="194" font-weight="700" fill="#b45309" text-anchor="middle">1</text>
+<text x="485" y="276" font-weight="700" fill="#b45309" text-anchor="middle">N</text>
+<line x1="290" y1="355" x2="360" y2="365" stroke="#64748b" stroke-width="1.6"/>
+<text x="304" y="357" font-weight="700" fill="#b45309" text-anchor="middle">1</text>
+<text x="346" y="363" font-weight="700" fill="#b45309" text-anchor="middle">N</text>
+<line x1="610" y1="386" x2="680" y2="387" stroke="#64748b" stroke-width="1.6"/>
+<text x="624" y="386" font-weight="700" fill="#b45309" text-anchor="middle">1</text>
+<text x="666" y="387" font-weight="700" fill="#b45309" text-anchor="middle">N</text>
+<line x1="805" y1="180" x2="805" y2="310" stroke="#64748b" stroke-width="1.6"/>
+<text x="805" y="194" font-weight="700" fill="#b45309" text-anchor="middle">1</text>
+<text x="805" y="296" font-weight="700" fill="#b45309" text-anchor="middle">N</text>
+<line x1="805" y1="472" x2="805" y2="560" stroke="#64748b" stroke-width="1.6"/>
+<text x="805" y="486" font-weight="700" fill="#b45309" text-anchor="middle">1</text>
+<text x="805" y="546" font-weight="700" fill="#b45309" text-anchor="middle">N</text>
+<line x1="680" y1="649" x2="610" y2="653" stroke="#64748b" stroke-width="1.6"/>
+<text x="666" y="650" font-weight="700" fill="#b45309" text-anchor="middle">1</text>
+<text x="624" y="652" font-weight="700" fill="#b45309" text-anchor="middle">N</text>
+<line x1="1250" y1="105" x2="1320" y2="102" stroke="#64748b" stroke-width="1.6"/>
+<text x="1264" y="104" font-weight="700" fill="#b45309" text-anchor="middle">1</text>
+<text x="1306" y="103" font-weight="700" fill="#b45309" text-anchor="middle">N</text>
+<line x1="1445" y1="220" x2="1445" y2="134" stroke="#64748b" stroke-width="1.6"/>
+<text x="1445" y="206" font-weight="700" fill="#b45309" text-anchor="middle">1</text>
+<text x="1445" y="148" font-weight="700" fill="#b45309" text-anchor="middle">N</text>
+<line x1="1445" y1="316" x2="1445" y2="380" stroke="#64748b" stroke-width="1.6"/>
+<text x="1445" y="330" font-weight="700" fill="#b45309" text-anchor="middle">1</text>
+<text x="1445" y="366" font-weight="700" fill="#b45309" text-anchor="middle">N</text>
+<line x1="1445" y1="520" x2="1445" y2="454" stroke="#64748b" stroke-width="1.6"/>
+<text x="1445" y="506" font-weight="700" fill="#b45309" text-anchor="middle">1</text>
+<text x="1445" y="468" font-weight="700" fill="#b45309" text-anchor="middle">N</text>
+<rect x="40" y="40" width="250" height="118" rx="8" fill="#fff" stroke="#0d3d4c" stroke-width="1.2"/>
+<rect x="40" y="40" width="250" height="28" rx="8" fill="#0d3d4c"/><text x="165.0" y="59" fill="#fff" font-weight="700" text-anchor="middle">ubigeo</text>
+<text x="50" y="85" fill="#1e293b" font-weight="700">PK id_ubigeo</text>
+<text x="50" y="107" fill="#1e293b">departamento</text>
+<text x="50" y="129" fill="#1e293b">provincia</text>
+<text x="50" y="151" fill="#1e293b">distrito</text>
+<rect x="1000" y="40" width="250" height="140" rx="8" fill="#fff" stroke="#0d3d4c" stroke-width="1.2"/>
+<rect x="1000" y="40" width="250" height="28" rx="8" fill="#0d3d4c"/><text x="1125.0" y="59" fill="#fff" font-weight="700" text-anchor="middle">usuario</text>
+<text x="1010" y="85" fill="#1e293b" font-weight="700">PK id_usuario</text>
+<text x="1010" y="107" fill="#1e293b">login</text>
+<text x="1010" y="129" fill="#1e293b">password</text>
+<text x="1010" y="151" fill="#1e293b">nombre, apellido</text>
+<text x="1010" y="173" fill="#1e293b">estado</text>
+<rect x="1320" y="220" width="250" height="96" rx="8" fill="#fff" stroke="#0d3d4c" stroke-width="1.2"/>
+<rect x="1320" y="220" width="250" height="28" rx="8" fill="#0d3d4c"/><text x="1445.0" y="239" fill="#fff" font-weight="700" text-anchor="middle">rol</text>
+<text x="1330" y="265" fill="#1e293b" font-weight="700">PK id_rol</text>
+<text x="1330" y="287" fill="#1e293b">nombre</text>
+<text x="1330" y="309" fill="#1e293b">estado</text>
+<rect x="1320" y="520" width="250" height="118" rx="8" fill="#fff" stroke="#0d3d4c" stroke-width="1.2"/>
+<rect x="1320" y="520" width="250" height="28" rx="8" fill="#0d3d4c"/><text x="1445.0" y="539" fill="#fff" font-weight="700" text-anchor="middle">opcion</text>
+<text x="1330" y="565" fill="#1e293b" font-weight="700">PK id_opcion</text>
+<text x="1330" y="587" fill="#1e293b">nombre</text>
+<text x="1330" y="609" fill="#1e293b">ruta</text>
+<text x="1330" y="631" fill="#1e293b">tipo</text>
+<rect x="1320" y="60" width="250" height="74" rx="8" fill="#fff" stroke="#0d3d4c" stroke-width="1.2"/>
+<rect x="1320" y="60" width="250" height="28" rx="8" fill="#0d3d4c"/><text x="1445.0" y="79" fill="#fff" font-weight="700" text-anchor="middle">usuarios_has_rol</text>
+<text x="1330" y="105" fill="#1e293b" font-weight="700">PK FK id_usuario</text>
+<text x="1330" y="127" fill="#1e293b" font-weight="700">PK FK id_rol</text>
+<rect x="1320" y="380" width="250" height="74" rx="8" fill="#fff" stroke="#0d3d4c" stroke-width="1.2"/>
+<rect x="1320" y="380" width="250" height="28" rx="8" fill="#0d3d4c"/><text x="1445.0" y="399" fill="#fff" font-weight="700" text-anchor="middle">rol_has_opcion</text>
+<text x="1330" y="425" fill="#1e293b" font-weight="700">PK FK id_rol</text>
+<text x="1330" y="447" fill="#1e293b" font-weight="700">PK FK id_opcion</text>
+<rect x="360" y="40" width="250" height="140" rx="8" fill="#fff" stroke="#0d3d4c" stroke-width="1.2"/>
+<rect x="360" y="40" width="250" height="28" rx="8" fill="#0d3d4c"/><text x="485.0" y="59" fill="#fff" font-weight="700" text-anchor="middle">propietario</text>
+<text x="370" y="85" fill="#1e293b" font-weight="700">PK id_propietario</text>
+<text x="370" y="107" fill="#1e293b">FK id_ubigeo</text>
+<text x="370" y="129" fill="#1e293b">FK id_usuario</text>
+<text x="370" y="151" fill="#1e293b">nombres, apellidos, dni</text>
+<text x="370" y="173" fill="#1e293b">estado</text>
+<rect x="680" y="40" width="250" height="140" rx="8" fill="#fff" stroke="#0d3d4c" stroke-width="1.2"/>
+<rect x="680" y="40" width="250" height="28" rx="8" fill="#0d3d4c"/><text x="805.0" y="59" fill="#fff" font-weight="700" text-anchor="middle">inquilino</text>
+<text x="690" y="85" fill="#1e293b" font-weight="700">PK id_inquilino</text>
+<text x="690" y="107" fill="#1e293b">FK id_ubigeo</text>
+<text x="690" y="129" fill="#1e293b">FK id_usuario</text>
+<text x="690" y="151" fill="#1e293b">nombres, apellidos, dni</text>
+<text x="690" y="173" fill="#1e293b">estado</text>
+<rect x="40" y="290" width="250" height="96" rx="8" fill="#fff" stroke="#0d3d4c" stroke-width="1.2"/>
+<rect x="40" y="290" width="250" height="28" rx="8" fill="#0d3d4c"/><text x="165.0" y="309" fill="#fff" font-weight="700" text-anchor="middle">tipo_inmueble</text>
+<text x="50" y="335" fill="#1e293b" font-weight="700">PK id_tipo_inmueble</text>
+<text x="50" y="357" fill="#1e293b">nombre</text>
+<text x="50" y="379" fill="#1e293b">estado</text>
+<rect x="360" y="290" width="250" height="184" rx="8" fill="#fff" stroke="#b45309" stroke-width="3"/>
+<rect x="360" y="290" width="250" height="28" rx="8" fill="#b45309"/><text x="485.0" y="309" fill="#fff" font-weight="700" text-anchor="middle">inmueble</text>
+<text x="370" y="335" fill="#1e293b" font-weight="700">PK id_inmueble</text>
+<text x="370" y="357" fill="#1e293b">FK id_propietario</text>
+<text x="370" y="379" fill="#1e293b">FK id_tipo_inmueble</text>
+<text x="370" y="401" fill="#1e293b">FK id_ubigeo</text>
+<text x="370" y="423" fill="#1e293b">direccion</text>
+<text x="370" y="445" fill="#1e293b">precio_alquiler</text>
+<text x="370" y="467" fill="#1e293b">estado</text>
+<rect x="680" y="310" width="250" height="162" rx="8" fill="#fff" stroke="#b45309" stroke-width="3"/>
+<rect x="680" y="310" width="250" height="28" rx="8" fill="#b45309"/><text x="805.0" y="329" fill="#fff" font-weight="700" text-anchor="middle">contrato</text>
+<text x="690" y="355" fill="#1e293b" font-weight="700">PK id_contrato</text>
+<text x="690" y="377" fill="#1e293b">FK id_inmueble</text>
+<text x="690" y="399" fill="#1e293b">FK id_inquilino</text>
+<text x="690" y="421" fill="#1e293b">fecha_inicio, fecha_fin</text>
+<text x="690" y="443" fill="#1e293b">monto_mensual</text>
+<text x="690" y="465" fill="#1e293b">estado</text>
+<rect x="680" y="560" width="250" height="162" rx="8" fill="#fff" stroke="#b45309" stroke-width="3"/>
+<rect x="680" y="560" width="250" height="28" rx="8" fill="#b45309"/><text x="805.0" y="579" fill="#fff" font-weight="700" text-anchor="middle">cuota</text>
+<text x="690" y="605" fill="#1e293b" font-weight="700">PK id_cuota</text>
+<text x="690" y="627" fill="#1e293b">FK id_contrato</text>
+<text x="690" y="649" fill="#1e293b">periodo</text>
+<text x="690" y="671" fill="#1e293b">fecha_vencimiento</text>
+<text x="690" y="693" fill="#1e293b">monto</text>
+<text x="690" y="715" fill="#1e293b">estado</text>
+<rect x="360" y="580" width="250" height="162" rx="8" fill="#fff" stroke="#0d3d4c" stroke-width="1.2"/>
+<rect x="360" y="580" width="250" height="28" rx="8" fill="#0d3d4c"/><text x="485.0" y="599" fill="#fff" font-weight="700" text-anchor="middle">pago</text>
+<text x="370" y="625" fill="#1e293b" font-weight="700">PK id_pago</text>
+<text x="370" y="647" fill="#1e293b">FK id_cuota</text>
+<text x="370" y="669" fill="#1e293b">fecha_pago</text>
+<text x="370" y="691" fill="#1e293b">monto_pagado</text>
+<text x="370" y="713" fill="#1e293b">metodo_pago</text>
+<text x="370" y="735" fill="#1e293b">estado</text>
+<text x="40" y="735" fill="#b45309" font-weight="700">En naranja: tablas que intervienen en la HU08</text></svg>

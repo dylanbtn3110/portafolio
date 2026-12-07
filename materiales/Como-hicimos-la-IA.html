@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo hicimos la IA – Nido HU32</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 18px; line-height: 1.55; color: #1e293b; background: #f8fafc; font-size: 17px; }
+  h1 { font-size: 1.45em; color: #0d3d4c; margin: 0 0 4px; }
+  .sub { color: #64748b; margin: 0 0 18px; font-size: .92em; }
+  h2 { font-size: 1.15em; color: #0d3d4c; margin: 26px 0 8px; border-bottom: 2px solid #d6a344; padding-bottom: 4px; }
+  .card { background: #fff; border-radius: 10px; padding: 12px 14px; margin: 10px 0; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .quote { background: #e0f2f1; border-left: 4px solid #0d3d4c; padding: 10px 12px; border-radius: 6px; margin: 10px 0; font-style: italic; }
+  table { width: 100%; border-collapse: collapse; font-size: .92em; background: #fff; }
+  th, td { border: 1px solid #e2e8f0; padding: 7px 8px; text-align: left; vertical-align: top; }
+  th { background: #0d3d4c; color: #fff; }
+  ul { padding-left: 20px; margin: 6px 0; }
+  li { margin: 4px 0; }
+  .bajo { color: #166534; font-weight: 700; } .medio { color: #b45309; font-weight: 700; } .alto { color: #b91c1c; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<h1>Cómo hicimos la IA</h1>
+<p class="sub">Nido · HU32 Riesgo de morosidad · Dylan Aguirre</p>
+
+<h2>1. La pregunta</h2>
+<div class="quote">"¿Qué tan probable es que este inquilino <b>no pague a tiempo</b> su próxima cuota?"</div>
+
+<h2>2. Los datos para aprender</h2>
+<div class="card">
+  No usamos datos inventados ni servicios externos: la IA aprende de la <b>propia base de datos de Nido</b>.
+  <ul>
+    <li>Toma todas las <b>cuotas que ya vencieron</b> (sin contar las canceladas).</li>
+    <li>A cada una le pone una etiqueta:
+      <ul>
+        <li><b>PUNTUAL</b>: se pagó completa hasta su fecha de vencimiento.</li>
+        <li><b>MOROSA</b>: no se pagó o se pagó tarde.</li>
+      </ul>
+    </li>
+    <li>Los pagos <b>anulados</b> no cuentan como pagados.</li>
+  </ul>
+</div>
+
+<h2>3. Lo que mira de cada inquilino</h2>
+<table>
+  <tr><th>Característica</th><th>Valores posibles</th></tr>
+  <tr><td><b>Historial</b> del inquilino</td><td>Sin historial · Puntual · Algún atraso · Atrasos frecuentes</td></tr>
+  <tr><td>Cómo pagó su <b>última cuota</b></td><td>Sin historial · A tiempo · Atrasada</td></tr>
+  <tr><td><b>Monto</b> mensual</td><td>Bajo (&lt; S/ 1000) · Medio (&lt; S/ 2500) · Alto</td></tr>
+</table>
+
+<h2>4. El algoritmo: Naive Bayes</h2>
+<div class="card">
+  <ul>
+    <li><b>Entrenar es contar:</b> cuántas cuotas morosas tenían "atrasos frecuentes", cuántas puntuales tenían "historial puntual", y así con cada característica.</li>
+    <li><b>Predecir:</b> para cada contrato vigente combina esas frecuencias con la <b>regla de Bayes</b> y obtiene una probabilidad de 0 a 100 %.</li>
+    <li>Se llama <b>"ingenuo"</b> porque asume que cada característica influye por separado. Eso lo hace simple y rápido.</li>
+    <li><b>Suavizado de Laplace:</b> se suma 1 a cada conteo, para que una combinación nunca vista no dé 0 % ni 100 %.</li>
+    <li>Se <b>entrena de nuevo en cada consulta</b>: siempre usa los datos más recientes.</li>
+  </ul>
+</div>
+
+<h2>5. El resultado</h2>
+<table>
+  <tr><th>Nivel</th><th>Probabilidad</th><th>Recomendación</th></tr>
+  <tr><td class="alto">ALTO</td><td>65 % o más</td><td>Contactar al inquilino antes del vencimiento</td></tr>
+  <tr><td class="medio">MEDIO</td><td>35 % a 65 %</td><td>Enviar un recordatorio de pago</td></tr>
+  <tr><td class="bajo">BAJO</td><td>menos de 35 %</td><td>Seguimiento normal</td></tr>
+</table>
+<div class="card">
+  Se ve en la pantalla <b>Riesgo de morosidad (IA)</b>, con barras de colores y ordenada de mayor a menor riesgo.<br>
+  La ven <b>ADMIN, JEFE y ASISTENTE</b>. Propietarios e inquilinos no: está bloqueada en el menú, en la ruta y en el backend (403).
+</div>
+
+<h2>Ejemplo para la exposición</h2>
+<div class="quote">"El contrato 10 tiene un inquilino con atrasos frecuentes. En los datos, la mayoría de cuotas con ese historial terminaron atrasadas, así que el modelo le da 65 % de riesgo. En cambio, los inquilinos puntuales salen con 22 %."</div>
+
+<h2>¿Por qué Naive Bayes?</h2>
+<div class="card">
+  <ul>
+    <li>Funciona bien <b>con pocos datos</b> (Nido tiene decenas de cuotas, no millones).</li>
+    <li><b>Se puede explicar:</b> se ve qué factor pesó en cada caso.</li>
+    <li><b>No necesita servicios externos</b> ni enviar datos de los inquilinos a terceros.</li>
+  </ul>
+</div>
+
+<h2>La IA que usamos para programar</h2>
+<div class="card">
+  <ul>
+    <li><b>Herramienta:</b> Claude Code, un asistente de programación con IA, en la app de escritorio.</li>
+    <li><b>Programación:</b> escribió el algoritmo en Java, el endpoint, la pantalla en Angular y <b>7 pruebas</b> que verifican que aprende bien (un inquilino con atrasos sale ALTO y uno puntual sale BAJO).</li>
+    <li><b>MCP:</b> el navegador integrado para probar la pantalla y GitHub para subir los commits.</li>
+    <li><b>Mi parte:</b> elegí la idea, revisé que tuviera sentido para el negocio y verifiqué que funciona en Render con datos reales.</li>
+  </ul>
+</div>
+
+<h2>Preguntas probables</h2>
+<table>
+  <tr><th>Pregunta</th><th>Respuesta</th></tr>
+  <tr><td>¿Por qué 65,0 % sale en Medio?</td><td>El valor exacto es 64,97 %; la pantalla lo redondea, pero el nivel usa la probabilidad exacta.</td></tr>
+  <tr><td>¿Por qué todos salen cerca de 50 % si no hay datos?</td><td>Sin historial, el modelo no tiene evidencia y queda en un punto neutro.</td></tr>
+  <tr><td>¿Está en el documento de HU?</td><td>No, es un extra fuera de las 31 HU, pensado para el personal interno.</td></tr>
+  <tr><td>¿Usa ChatGPT u otra API?</td><td>No. El algoritmo está programado en Java dentro del backend y corre con los datos de Nido.</td></tr>
+</table>
+
+</body>
+</html>

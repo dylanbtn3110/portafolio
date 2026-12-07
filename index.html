@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dylan Aguirre · Portafolio</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1e293b;--muted:#5b6b7f;--brand:#0d3d4c;--accent:#b7791f;--line:#e2e8f0}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--card:#17222e;--text:#e6edf3;--muted:#9fb0c3;--brand:#7cc4d6;--accent:#e0b25a;--line:#263445}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+main{max-width:860px;margin:0 auto;padding:48px 20px 64px}
+h1{font-size:2.2rem;margin:0;color:var(--brand)}
+h2{margin:44px 0 12px;font-size:1.35rem;color:var(--brand);border-bottom:2px solid var(--accent);padding-bottom:6px}
+h3{margin:0 0 6px;font-size:1.05rem}
+.lead{color:var(--muted);margin:6px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.grid .card{margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:12px 0 0;list-style:none}
+.tags li{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.85rem;background:var(--card)}
+a{color:var(--brand);font-weight:600}
+ul{padding-left:20px}
+footer{margin-top:48px;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Dylan Aguirre</h1>
+  <p class="lead">Estudiante de la UPC · Desarrollo de aplicaciones web</p>
+</header>
+
+<h2>Proyecto: Nido, gestión inmobiliaria</h2>
+<p>Sistema web para administrar propietarios, inquilinos, inmuebles, contratos, cuotas y pagos, con acceso por roles. Trabajo en equipo (Grupo 4) del curso Arquitectura de Aplicaciones Web, 2026.</p>
+<ul class="tags">
+  <li>Angular 21</li><li>Angular Material</li><li>Java 21</li><li>Spring Boot</li><li>Spring Security + JWT</li><li>PostgreSQL</li><li>Docker</li><li>Render</li><li>JUnit + Mockito</li><li>Postman</li><li>Git y GitHub</li>
+</ul>
+<div class="card">
+  <p><a href="https://nido-final-frontend.onrender.com/login">Ver la aplicación</a> (requiere usuario; el servidor gratuito tarda en despertar)<br>
+  <a href="https://github.com/OscarRS4/nido-final-backend">Repositorio del backend</a> ·
+  <a href="https://github.com/OscarRS4/nido-final-frontend">Repositorio del frontend</a></p>
+</div>
+
+<h2>Mi aporte</h2>
+<div class="grid">
+  <div class="card"><h3>Seguridad por roles</h3>El asistente podía registrar contratos, inmuebles y tipos de inmueble llamando a la API. Restringí esos registros a administrador y jefe.</div>
+  <div class="card"><h3>IA de riesgo de morosidad</h3>Clasificador Naive Bayes en Java que estima el riesgo de pago atrasado por contrato, con su pantalla en Angular.</div>
+  <div class="card"><h3>Pruebas automatizadas</h3>30 pruebas unitarias con JUnit y Mockito para contratos, pagos y el modelo de riesgo.</div>
+  <div class="card"><h3>Pruebas de API</h3>Colección Postman de contratos, cuotas, pagos y riesgo, con casos de error.</div>
+</div>
+<p>Cambios en GitHub:
+  <a href="https://github.com/OscarRS4/nido-final-backend/pull/1">seguridad y pruebas</a> ·
+  <a href="https://github.com/OscarRS4/nido-final-backend/pull/2">IA en el backend</a> ·
+  <a href="https://github.com/OscarRS4/nido-final-frontend/pull/1">pantalla de la IA</a></p>
+
+<h2>Historia de usuario que sustenté</h2>
+<div class="card">
+  <h3>HU08 · Registrar contrato y generar cuotas</h3>
+  Valida inmueble, propietario, inquilino, monto y duración en meses completos; genera una cuota por mes y marca el inmueble como alquilado en una sola transacción.
+</div>
+
+<h2>Cómo funciona la IA</h2>
+<ul>
+  <li>Aprende de las cuotas vencidas: si se pagaron completas a tiempo o no.</li>
+  <li>Usa el historial del inquilino, el pago de su última cuota y el monto mensual.</li>
+  <li>Clasifica cada contrato vigente en riesgo bajo, medio o alto.</li>
+  <li>Es una estimación orientativa con datos de demostración; no se midió su precisión.</li>
+</ul>
+
+<h2>Materiales</h2>
+<ul>
+  <li><a href="materiales/Guion-HU08-celular.html">Guion de la HU08</a></li>
+  <li><a href="materiales/Guion-HU32-IA-celular.html">Guion de la HU32 (IA)</a> y <a href="materiales/Como-hicimos-la-IA.html">cómo hicimos la IA</a></li>
+  <li><a href="materiales/Diagrama-BD-Nido.svg">Diagrama de la base de datos</a> y <a href="materiales/Diccionario-de-datos-Nido.html">diccionario de datos</a></li>
+  <li><a href="https://github.com/dylanbtn3110/portafolio">Código que escribí para mi aporte</a></li>
+</ul>
+
+<h2>Uso de asistentes de IA</h2>
+<p>Desarrollé mi aporte con apoyo de Claude Code, un asistente de programación, para escribir código y pruebas y para gestionar los cambios en GitHub.</p>
+
+<footer>La base del sistema Nido es trabajo de mi equipo; esta página destaca mi participación.</footer>
+</main>
+</body>
+</html>

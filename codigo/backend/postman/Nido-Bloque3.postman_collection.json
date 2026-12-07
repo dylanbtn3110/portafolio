@@ -1,0 +1,742 @@
+{
+  "info": {
+    "name": "Nido - Bloque 3 (contratos, cuotas, pagos e IA)",
+    "description": "HU08 registrar contrato y generar cuotas, HU09 registrar pago, HU15-HU17 consultas, HU18 finalizar/rescindir contrato, HU19 anular pago, HU32 IA de riesgo de morosidad.\n\n1. Cambiar baseUrl (local: http://localhost:8091, o la URL del backend en Render).\n2. Llenar login y password con un usuario ADMIN o JEFE.\n3. Ejecutar 00 Login: el token se guarda solo.\n4. Ajustar idInmueble, idInquilino, idContrato, idCuota e idPago según los datos.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8091"
+    },
+    {
+      "key": "login",
+      "value": ""
+    },
+    {
+      "key": "password",
+      "value": ""
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "idInmueble",
+      "value": "1"
+    },
+    {
+      "key": "idInquilino",
+      "value": "1"
+    },
+    {
+      "key": "idContrato",
+      "value": "1"
+    },
+    {
+      "key": "idCuota",
+      "value": "1"
+    },
+    {
+      "key": "idPago",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "00 Login (guarda el token)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        },
+        "description": "Escribe el usuario y la contraseña en las variables de la colección (no se guardan en el repositorio).",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"login\": \"{{login}}\",\n  \"password\": \"{{password}}\"\n}"
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set('token', pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "HU08 Registrar contrato",
+      "item": [
+        {
+          "name": "Registrar contrato (12 meses)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/contrato",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "contrato"
+              ]
+            },
+            "description": "Crea el contrato VIGENTE, genera 12 cuotas PENDIENTE y deja el inmueble ALQUILADO.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idInmueble\": {{idInmueble}},\n  \"idInquilino\": {{idInquilino}},\n  \"fechaInicio\": \"2027-01-15\",\n  \"fechafinal\": \"2028-01-15\",\n  \"monto\": 1500.0\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "try { const c = pm.response.json(); if (c.idContrato) pm.collectionVariables.set('idContrato', c.idContrato); } catch (e) {}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Error: duración no exacta (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/contrato",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "contrato"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idInmueble\": {{idInmueble}},\n  \"idInquilino\": {{idInquilino}},\n  \"fechaInicio\": \"2027-01-15\",\n  \"fechafinal\": \"2027-04-20\",\n  \"monto\": 1500.0\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Error: inmueble ya alquilado (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/contrato",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "contrato"
+              ]
+            },
+            "description": "Ejecutar después de registrar el contrato con el mismo inmueble.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idInmueble\": {{idInmueble}},\n  \"idInquilino\": {{idInquilino}},\n  \"fechaInicio\": \"2027-01-15\",\n  \"fechafinal\": \"2027-07-15\",\n  \"monto\": 1500.0\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 409', () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "HU15-HU17 Consultas",
+      "item": [
+        {
+          "name": "Contratos vigentes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/contrato/consultaDinamica?idInmueble=-1&idInquilino=-1&estado=VIGENTE",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "contrato",
+                "consultaDinamica"
+              ],
+              "query": [
+                {
+                  "key": "idInmueble",
+                  "value": "-1"
+                },
+                {
+                  "key": "idInquilino",
+                  "value": "-1"
+                },
+                {
+                  "key": "estado",
+                  "value": "VIGENTE"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cuotas del contrato",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/cuota/consultaDinamica?idContrato={{idContrato}}&periodo=&estado=",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cuota",
+                "consultaDinamica"
+              ],
+              "query": [
+                {
+                  "key": "idContrato",
+                  "value": "{{idContrato}}"
+                },
+                {
+                  "key": "periodo",
+                  "value": ""
+                },
+                {
+                  "key": "estado",
+                  "value": ""
+                }
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Saldo de una cuota",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/cuota/saldo/{{idCuota}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cuota",
+                "saldo",
+                "{{idCuota}}"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Pagos del contrato",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/pago/consultaDinamica?idContrato={{idContrato}}&metodo=&estado=REGISTRADO",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pago",
+                "consultaDinamica"
+              ],
+              "query": [
+                {
+                  "key": "idContrato",
+                  "value": "{{idContrato}}"
+                },
+                {
+                  "key": "metodo",
+                  "value": ""
+                },
+                {
+                  "key": "estado",
+                  "value": "REGISTRADO"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "HU09 Registrar pago",
+      "item": [
+        {
+          "name": "Pago parcial",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/pago",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pago"
+              ]
+            },
+            "description": "La cuota pasa a PARCIAL (o VENCIDA si ya venció).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idCuota\": {{idCuota}},\n  \"monto\": 500.0,\n  \"metodoPago\": \"YAPE\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "try { const p = pm.response.json(); if (p.idPago) pm.collectionVariables.set('idPago', p.idPago); } catch (e) {}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Error: supera el saldo (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/pago",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pago"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idCuota\": {{idCuota}},\n  \"monto\": 99999.0,\n  \"metodoPago\": \"EFECTIVO\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Error: monto inválido (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/pago",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pago"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idCuota\": {{idCuota}},\n  \"monto\": -10,\n  \"metodoPago\": \"EFECTIVO\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "HU19 Anular pago",
+      "item": [
+        {
+          "name": "Anular pago",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/pago/{{idPago}}/anular",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pago",
+                "{{idPago}}",
+                "anular"
+              ]
+            },
+            "description": "El pago queda ANULADO y se recalcula el estado de la cuota."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Error: anular de nuevo (409)",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/pago/{{idPago}}/anular",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pago",
+                "{{idPago}}",
+                "anular"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 409', () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "HU18 Finalizar / rescindir contrato",
+      "item": [
+        {
+          "name": "Error: finalizar antes de la fecha fin (409)",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/contrato/{{idContrato}}/finalizar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "contrato",
+                "{{idContrato}}",
+                "finalizar"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 409', () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Rescindir contrato",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/contrato/{{idContrato}}/rescindir",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "contrato",
+                "{{idContrato}}",
+                "rescindir"
+              ]
+            },
+            "description": "Cancela las cuotas futuras y deja el inmueble DISPONIBLE. Responde 409 si hay pagos adelantados en cuotas futuras."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Error: rescindir un contrato ya cerrado (409)",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/contrato/{{idContrato}}/rescindir",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "contrato",
+                "{{idContrato}}",
+                "rescindir"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 409', () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "HU32 IA - Riesgo de morosidad",
+      "item": [
+        {
+          "name": "Riesgo de todos los contratos vigentes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ia/riesgoMorosidad",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ia",
+                "riesgoMorosidad"
+              ]
+            },
+            "description": "Entrena un Naive Bayes con las cuotas ya vencidas y estima la probabilidad (%) de que cada contrato vigente no pague a tiempo su próxima cuota."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test('Trae el modelo entrenado', () => pm.expect(r.modelo.algoritmo).to.include('Naive Bayes'));",
+                  "pm.test('Ordenado de mayor a menor riesgo', () => { const p = r.contratos.map(c => c.probabilidad); pm.expect(p).to.eql([...p].sort((a, b) => b - a)); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Riesgo de un contrato",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ia/riesgoMorosidad/{{idContrato}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ia",
+                "riesgoMorosidad",
+                "{{idContrato}}"
+              ]
+            },
+            "description": "Nivel BAJO, MEDIO o ALTO, factores usados y recomendación."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200 o 404 si no está vigente', () => pm.expect(pm.response.code).to.be.oneOf([200, 404]));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
